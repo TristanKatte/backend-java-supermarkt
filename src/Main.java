@@ -32,19 +32,39 @@ public class Main {
         superMarkets.put("caldi", new SuperMarket("Caldi", productsCaldi));
         superMarkets.put("dumbo", new SuperMarket("Dumbo", productsDumbo));
 
-        // TIJDELIJK
-        Customer customer = new Customer("Test");
-        customer.buyItem("bread", 1);
-        customer.goToSupermarket(superMarkets.get("dumbo"));
-        customer.buyItem("bread", 2);
-        customer.buyItem("BREAD", 1);
-        customer.buyItem("milk", 1);
-        customer.buyItem("bread", 999);
+        Scanner scanner = new Scanner(System.in);
 
-        // TIJDELIJK: test restockItem
-        SuperMarket dumbo = superMarkets.get("dumbo");
-        dumbo.restockItem("bread", 10);
-        dumbo.restockItem("milk", 5);
-        customer.buyItem("bread", 999);
+        System.out.println("What is your name?");
+        String name = scanner.nextLine();
+        Customer customer = new Customer(name);
+
+        while (true) {
+            System.out.println("\nWhat do you want to do?");
+            System.out.println("1 - Pick a supermarket");
+            System.out.println("2 - buy a product");
+            System.out.println("3 - restock a product");
+            System.out.println("4 - exit");
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.println("TODO: pick supermarket");
+                    break;
+                case 2:
+                    System.out.println("TODO: buy");
+                    break;
+                case 3:
+                    System.out.println("TODO: restock");
+                    break;
+                case 4:
+                    System.out.println("Goodbye, " + name + "!");
+                    return;
+                default:
+                    System.out.println("That is not a valid option, choose 1 to 4.");
+                    break;
+            }
+        }
+
     }
 }
