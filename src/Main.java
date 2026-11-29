@@ -49,16 +49,8 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Which supermarket do you want to go to?");
-                    System.out.println("Pick one of the following:");
-                    System.out.println("- Halbert Eijn");
-                    System.out.println("- Dumbo");
-                    System.out.println("- Caldi");
-                    String superMarketChoice = scanner.nextLine().toLowerCase();
-
-                    SuperMarket chosen = superMarkets.get(superMarketChoice);
+                    SuperMarket chosen = askForSuperMarket(scanner, superMarkets, "Which supermarket do you want to go to?");
                     if (chosen == null) {
-                        System.out.println("We don't know that supermarket.");
                         break;
                     }
 
@@ -81,16 +73,8 @@ public class Main {
                     customer.buyItem(productName, amount);
                     break;
                 case 3:
-                    System.out.println("Which supermarket do you want to restock?");
-                    System.out.println("Pick one of the following:");
-                    System.out.println("- Halbert Eijn");
-                    System.out.println("- Dumbo");
-                    System.out.println("- Caldi");
-                    String restockChoice = scanner.nextLine().toLowerCase();
-
-                    SuperMarket restockMarket = superMarkets.get(restockChoice);
+                    SuperMarket restockMarket = askForSuperMarket(scanner, superMarkets, "Which supermarket do you want to restock?");
                     if (restockMarket == null) {
-                        System.out.println("We don't know that supermarket.");
                         break;
                     }
 
@@ -111,6 +95,20 @@ public class Main {
                     break;
             }
         }
+    }
 
+    static SuperMarket askForSuperMarket(Scanner scanner, Map<String, SuperMarket> superMarkets, String question) {
+        System.out.println(question);
+        System.out.println("Pick one of the following:");
+        System.out.println("- Halbert Eijn");
+        System.out.println("- Dumbo");
+        System.out.println("- Caldi");
+        String choice = scanner.nextLine().toLowerCase();
+
+        SuperMarket superMarket = superMarkets.get(choice);
+        if (superMarket == null) {
+            System.out.println("We don't know that supermarket.");
+        }
+        return superMarket;
     }
 }
