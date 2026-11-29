@@ -40,5 +40,11 @@ public class Main {
         customer.buyItem("BREAD", 1);
         customer.buyItem("milk", 1);
         customer.buyItem("bread", 999);
+
+        // TIJDELIJK: test restockItem
+        SuperMarket dumbo = superMarkets.get("dumbo");
+        dumbo.restockItem("bread", 10);
+        dumbo.restockItem("milk", 5);
+        customer.buyItem("bread", 999);
     }
 }

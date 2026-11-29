@@ -25,4 +25,16 @@ public class SuperMarket {
             IO.println("You cannot buy " + amount + " " + product.name + ", we only have " + product.amount + " " + product.name + " in stock.");
         }
     }
+
+    void restockItem(String productName, int amount) {
+        for (Product product : this.products) {
+            if (product.name.equalsIgnoreCase(productName)) {
+                product.amount += amount;
+                IO.println("Restocked " + amount + " "+ product.name + ". New stock: " + product.amount);
+                return;
+            }
+        }
+
+        IO.println(name + " does not sell " + productName);
+    }
 }
