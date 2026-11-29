@@ -1,32 +1,17 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class SuperMarket {
-    Product bread;
-    Product fruit;
-    Product cheese;
-    Product toiletPaper;
+    String name;
+    List<Product> products;
 
-    public SuperMarket(Product bread, Product fruit, Product cheese, Product toiletPaper) {
-        if (bread == null) {
-            this.bread = new Product("fake", 0, 0);
-        } else {
-            this.bread = bread;
-        }
+    public SuperMarket(String name, List<Product> products) {
+        this.name = name;
 
-        if (fruit == null) {
-            this.fruit = new Product("fake", 0, 0);
+        if (products == null) {
+            this.products = new ArrayList<>();
         } else {
-            this.fruit = fruit;
-        }
-
-        if (cheese == null) {
-            this.cheese = new Product("fake", 0, 0);
-        } else {
-            this.cheese = cheese;
-        }
-
-        if (toiletPaper == null) {
-            this.toiletPaper = new Product("fake", 0, 0);
-        } else {
-            this.toiletPaper = toiletPaper;
+            this.products = products;
         }
     }
 
@@ -41,19 +26,15 @@ public class SuperMarket {
         }
     }
 
-    void buyBread(int amount) {
-        buyItem(this.bread, amount);
-    }
+    void restockItem(String productName, int amount) {
+        for (Product product : this.products) {
+            if (product.name.equalsIgnoreCase(productName)) {
+                product.amount += amount;
+                IO.println("Restocked " + amount + " "+ product.name + ". New stock: " + product.amount);
+                return;
+            }
+        }
 
-    void buyFruit(int amount) {
-        buyItem(this.fruit, amount);
-    }
-
-    void buyCheese(int amount) {
-        buyItem(this.cheese, amount);
-    }
-
-    void buyToiletPaper(int amount) {
-        buyItem(this.toiletPaper, amount);
+        IO.println(name + " does not sell " + productName);
     }
 }

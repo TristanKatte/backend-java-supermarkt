@@ -10,17 +10,16 @@ public class Customer {
         if (this.superMarket == null) {
             IO.println("Select a supermarket to go to first");
             return;
-        } else if (productName.equals("bread")) {
-            superMarket.buyBread(amount);
-        } else if (productName.equals("fruit")) {
-            superMarket.buyFruit(amount);
-        } else if (productName.equals("cheese")) {
-            superMarket.buyCheese(amount);
-        } else if (productName.equals("toilet paper")) {
-            superMarket.buyToiletPaper(amount);
-        } else {
-            IO.println("We don't sell " + productName);
         }
+
+        for (Product product : superMarket.products) {
+            if (product.name.equalsIgnoreCase(productName)) {
+                superMarket.buyItem(product, amount);
+                return;
+            }
+        }
+
+        IO.println(superMarket.name + " does not sell " + productName);
     }
 
     void goToSupermarket(SuperMarket superMarket) {
