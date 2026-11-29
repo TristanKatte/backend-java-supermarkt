@@ -49,13 +49,59 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.println("TODO: pick supermarket");
+                    System.out.println("Which supermarket do you want to go to?");
+                    System.out.println("Pick one of the following:");
+                    System.out.println("- Halbert Eijn");
+                    System.out.println("- Dumbo");
+                    System.out.println("- Caldi");
+                    String superMarketChoice = scanner.nextLine().toLowerCase();
+
+                    SuperMarket chosen = superMarkets.get(superMarketChoice);
+                    if (chosen == null) {
+                        System.out.println("We don't know that supermarket.");
+                        break;
+                    }
+
+                    customer.goToSupermarket(chosen);
+                    System.out.println("You are now at " + chosen.name + ".");
                     break;
                 case 2:
-                    System.out.println("TODO: buy");
+                    if (customer.superMarket == null) {
+                        System.out.println("Pick a supermarket first.");
+                        break;
+                    }
+
+                    System.out.println("Which product do you want to buy from " + customer.superMarket.name + "?");
+                    String productName = scanner.nextLine();
+
+                    System.out.println("How many do you want to buy?");
+                    int amount = scanner.nextInt();
+                    scanner.nextLine();
+
+                    customer.buyItem(productName, amount);
                     break;
                 case 3:
-                    System.out.println("TODO: restock");
+                    System.out.println("Which supermarket do you want to restock?");
+                    System.out.println("Pick one of the following:");
+                    System.out.println("- Halbert Eijn");
+                    System.out.println("- Dumbo");
+                    System.out.println("- Caldi");
+                    String restockChoice = scanner.nextLine().toLowerCase();
+
+                    SuperMarket restockMarket = superMarkets.get(restockChoice);
+                    if (restockMarket == null) {
+                        System.out.println("We don't know that supermarket.");
+                        break;
+                    }
+
+                    System.out.println("Which product do you want to restock in " + restockMarket.name + "?");
+                    String restockProduct = scanner.nextLine();
+
+                    System.out.println("How many do you want to add?");
+                    int restockAmount = scanner.nextInt();
+                    scanner.nextLine();
+
+                    restockMarket.restockItem(restockProduct, restockAmount);
                     break;
                 case 4:
                     System.out.println("Goodbye, " + name + "!");
